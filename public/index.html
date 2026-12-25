@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101110">
+  <title>EARTH AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span>🌍</span>
+      <b>EARTH AI</b>
+      <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">＋ New chat</button>
+
+    <p class="section-label">RECENT CHATS</p>
+    <div id="chatHistory" class="chat-history"></div>
+
+    <div class="side-bottom">
+      <button onclick="showMemory()">◈ Memory</button>
+      <button onclick="showSettings()">⚙ Settings</button>
+      <div class="profile">
+        <div class="avatar">E</div>
+        <div>
+          <b>EARTH AI</b>
+          <small>AI Assistant</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+      <div class="mobile-title">🌍 EARTH AI</div>
+      <div class="model-name">EARTH AI <span>⌄</span></div>
+      <button class="theme-btn" onclick="toggleTheme()">◐</button>
+    </header>
+
+    <section class="chat-area" id="chatArea">
+
+      <div class="welcome" id="welcome">
+        <div class="hero-logo">🌍</div>
+        <div class="eyebrow">YOUR INTELLIGENT AI ASSISTANT</div>
+
+        <h1>What can I help<br>you with today?</h1>
+        <p>Ask anything. Explore everything.</p>
+
+        <div class="suggestions">
+          <button onclick="usePrompt('Explain something in Bengali')">
+            <span>✦</span>
+            <div>
+              <b>Learn something</b>
+              <small>Understand any topic</small>
+            </div>
+          </button>
+
+          <button onclick="usePrompt('Write a creative story')">
+            <span>✎</span>
+            <div>
+              <b>Write anything</b>
+              <small>Stories, ideas and more</small>
+            </div>
+          </button>
+
+          <button onclick="usePrompt('Help me build a website')">
+            <span>⌘</span>
+            <div>
+              <b>Build a website</b>
+              <small>Create with code</small>
+            </div>
+          </button>
+
+          <button onclick="usePrompt('Help me solve a problem')">
+            <span>⚡</span>
+            <div>
+              <b>Solve a problem</b>
+              <small>Think through ideas</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+    </section>
+
+    <footer class="composer-area">
+      <div class="composer">
+
+        <textarea
+          id="messageInput"
+          rows="1"
+          placeholder="Message EARTH AI..."
+          onkeydown="handleEnter(event)">
+        </textarea>
+
+        <div class="composer-bottom">
+          <div class="tools">
+            <button onclick="document.getElementById('fileInput').click()">＋</button>
+            <input type="file" id="fileInput" hidden>
+
+            <select id="language">
+              <option value="auto">Auto language</option>
+              <option value="bn">বাংলা</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="ar">Arabic</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="ja">Japanese</option>
+              <option value="zh">Chinese</option>
+            </select>
+          </div>
+
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+        </div>
+
+      </div>
+
+      <p class="footer-note">
+        EARTH AI can make mistakes. Verify important information.
+      </p>
+    </footer>
+
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 id="modalTitle">EARTH AI</h2>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
